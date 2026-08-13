@@ -1,0 +1,502 @@
+/* ============================================
+   TOKENS — Paleta Dark Mode Sofisticada
+   ============================================ */
+:root {
+    --bg: #1B1F23;
+    --paper: #2A2F34;
+    --ink: #F5F5F5;
+    --ink-suave: #9AA396;
+    --accent: #3E9C6B;
+    --accent-2: #2F7A4F;
+    --accent-suave: rgba(62, 156, 107, 0.15);
+    --dourado: #D99A2B;
+    --dourado-suave: rgba(217, 154, 43, 0.2);
+    --linha: #3A3F44;
+    --coral: #E2603D;
+    --perigo: #C23B2B;
+
+    --fonte-display: "Fraunces", Georgia, serif;
+    --fonte-corpo: "Inter", -apple-system, sans-serif;
+    --fonte-utilitaria: "IBM Plex Mono", monospace;
+
+    --raio: 10px;
+    --raio-cartao: 20px;
+}
+
+/* ============================================
+   BASE E CENTRALIZAÇÃO
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;   /* centraliza horizontal */
+  align-items: center;       /* centraliza vertical */
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-corpo);
+}
+
+.pagina {
+  width: 100%;
+  max-width: 520px;          /* largura máxima do cartão */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 20px;
+}
+
+/* ============================================
+   TELA DE LOGIN — Centralizada
+   ============================================ */
+#loginScreen {
+  display: flex;
+  justify-content: center;   /* centraliza horizontal */
+  align-items: center;       /* centraliza vertical */
+  min-height: 100vh;         /* ocupa toda a altura da tela */
+  background: var(--bg);     /* fundo dark mode */
+}
+
+#loginScreen .cartao {
+  background: var(--paper);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+  padding: 40px 32px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  width: 100%;
+  max-width: 400px;          /* largura máxima do cartão */
+  text-align: center;
+}
+
+#loginScreen h1 {
+  font-family: var(--fonte-display);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  background: linear-gradient(100deg, var(--ink) 40%, var(--dourado) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#loginForm input {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: #1B1F23;
+  color: var(--ink);
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#loginForm input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-suave);
+}
+
+#loginForm button {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: #fff;
+  border: none;
+  border-radius: var(--raio);
+  padding: 0.8rem;
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+#loginForm button:hover {
+  filter: brightness(1.1);
+}
+
+#loginForm button:active {
+  transform: scale(0.96);
+}
+
+/* Mensagem de erro */
+#loginScreen .mensagem-erro {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--coral);
+}
+
+
+/* ============================================
+   CARTÃO PRINCIPAL
+   ============================================ */
+.pilha {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+}
+
+.cartao {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-cartao);
+    padding: 48px 40px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease;
+}
+
+.cartao:hover {
+    transform: translateY(-4px);
+}
+
+/* ============================================
+   CABEÇALHO E TÍTULO
+   ============================================ */
+.cabecalho {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.rotulo {
+    font-family: var(--fonte-utilitaria);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    background: var(--dourado-suave);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.cabecalho h1 {
+    font-family: var(--fonte-display);
+    font-weight: 600;
+    font-size: 32px;
+    letter-spacing: -0.01em;
+    background: linear-gradient(100deg, var(--ink) 40%, var(--dourado) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 24px;
+}
+
+/* Botão sair — ícone discreto */
+.botao-sair {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.botao-sair:hover {
+    background: var(--dourado-suave);
+    color: var(--dourado);
+}
+
+/* ============================================
+   ABAS DOS DIAS
+   ============================================ */
+.abas-dias {
+    display: flex;
+    gap: 4px;
+    background: var(--linha);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.aba {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 0;
+    border-radius: 8px;
+    font-family: var(--fonte-corpo);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-suave);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.aba:hover {
+    color: var(--ink);
+}
+
+.aba.ativa {
+    background: var(--accent-suave);
+    color: var(--accent);
+}
+
+.aba.tem-pendente::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--coral);
+    margin: 4px auto 0;
+}
+
+/* ============================================
+   DIA ATUAL
+   ============================================ */
+.dia-atual {
+    font-family: var(--fonte-utilitaria);
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    text-transform: capitalize;
+}
+
+/* ============================================
+   FORMULÁRIO DE ENTRADA
+   ============================================ */
+.linha-entrada {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+#taskInput {
+    flex: 1;
+    height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid var(--linha);
+    border-radius: var(--raio);
+    background: #1B1F23;
+    font-family: var(--fonte-corpo);
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#taskInput::placeholder {
+    color: var(--ink-suave);
+}
+
+#taskInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-suave);
+}
+
+#addTaskButton {
+    height: 48px;
+    padding: 0 22px;
+    border: none;
+    border-radius: var(--raio);
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #ffffff;
+    font-family: var(--fonte-corpo);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -8px rgba(47, 122, 79, 0.6);
+    transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+#addTaskButton:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 10px 22px -8px rgba(47, 122, 79, 0.7);
+}
+
+#addTaskButton:active {
+    transform: scale(0.96);
+}
+
+/* ============================================
+   LISTA DE TAREFAS
+   ============================================ */
+.lista-tarefas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.lista-tarefas li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 8px;
+    margin: 0 -8px;
+    border-bottom: 1px solid var(--linha);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.lista-tarefas li:hover {
+    background: var(--accent-suave);
+}
+
+.lista-tarefas li.concluida {
+    background: var(--accent-suave);
+}
+
+/* Checkbox */
+.caixa-marcacao {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--ink-suave);
+    border-radius: 5px;
+    position: relative;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.caixa-marcacao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23F8F7F2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 13px 13px;
+  transform: scale(0);              /* invisível por padrão */
+  transition: transform 0.18s ease; /* animação suave */
+}
+
+/* Só mostra o check quando a tarefa estiver concluída */
+.lista-tarefas li.concluida .caixa-marcacao::after {
+  transform: scale(1);
+}
+
+
+.rodape {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  justify-content: space-between; /* separa os elementos */
+  align-items: center;
+}
+
+.rodape span {
+  font-family: var(--fonte-utilitaria);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* contador do dia à esquerda */
+#contadorDia {
+  color: var(--accent);
+  background: var(--accent-suave);
+}
+
+/* contador da semana à direita */
+#contadorSemana {
+  color: var(--dourado);
+  background: var(--dourado-suave);
+}
+
+/* Botão remover — X estilizado */
+.botao-remover {
+  flex-shrink: 0;
+  width: 16px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: var(--coral);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.botao-remover:hover {
+  transform: scale(1.2);
+  color: var(--perigo);
+}
+
+/* Bolinha vermelha em abas com pendentes */
+.aba.tem-pendente::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  margin: 4px auto 0;
+}
+
+
+
+
+/* Telas médias (tablets) */
+@media (max-width: 768px) {
+  .cartao {
+    padding: 32px 24px;
+  }
+
+  .cabecalho h1 {
+    font-size: 28px;
+  }
+
+  #taskInput {
+    font-size: 14px;
+  }
+
+  #addTaskButton {
+    font-size: 13px;
+    padding: 0 18px;
+  }
+}
+
+/* Telas pequenas (celulares) */
+@media (max-width: 480px) {
+  .cartao {
+    padding: 24px 16px;
+  }
+
+  .cabecalho h1 {
+    font-size: 22px;
+  }
+
+  .abas-dias {
+    flex-wrap: wrap; /* quebra linha se não couber */
+    gap: 6px;
+  }
+
+  .aba {
+    flex: 1 1 30%; /* cada aba ocupa ~30% da largura */
+    font-size: 12px;
+    padding: 6px 0;
+  }
+
+  #taskInput {
+    font-size: 13px;
+    height: 42px;
+  }
+
+  #addTaskButton {
+    height: 42px;
+    font-size: 12px;
+    padding: 0 14px;
+  }
+
+  .rodape span {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}

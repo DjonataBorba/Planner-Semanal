@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner Semanal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Tela de login -->
+    <main class="pagina" id="loginScreen">
+        <div class="pilha">
+            <div class="cartao-fundo"></div>
+            <section class="cartao">
+                <header class="cabecalho">
+                    <p class="rotulo">Planner semanal</p>
+                    <h1>Login</h1>
+                </header>
+                <form id="loginForm" class="linha-entrada">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="password" id="senha" placeholder="Senha" required>
+                    <button type="submit"><span>Entrar</span></button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Planner -->
+    <main class="pagina" id="plannerScreen" style="display:none;">
+        <div class="pilha">
+            <div class="cartao-fundo"></div>
+            <section class="cartao" aria-labelledby="titulo">
+                <div class="fita" aria-hidden="true"></div>
+
+                <header class="cabecalho">
+                    <p class="rotulo">Planner semanal</p>
+                    <h1 id="titulo">Minhas tarefas</h1>
+                    <button id="logoutBtn" class="botao-sair" aria-label="Sair">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor"
+                                d="M16 13v-2H7V8l-5 4 5 4v-3h9zm3-10H5c-1.1 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                        </svg>
+                    </button>
+
+
+                </header>
+
+                <nav class="abas-dias" id="abasDias" aria-label="Dias da semana">
+                    <button type="button" class="aba" data-dia="segunda">Seg</button>
+                    <button type="button" class="aba" data-dia="terca">Ter</button>
+                    <button type="button" class="aba" data-dia="quarta">Qua</button>
+                    <button type="button" class="aba" data-dia="quinta">Qui</button>
+                    <button type="button" class="aba" data-dia="sexta">Sex</button>
+                    <button type="button" class="aba" data-dia="sabado">Sáb</button>
+                    <button type="button" class="aba" data-dia="domingo">Dom</button>
+                </nav>
+
+                <p class="dia-atual" id="rotuloDiaAtual"></p>
+
+                <form class="linha-entrada" id="formTarefa">
+                    <input type="text" id="taskInput" placeholder="O que você precisa fazer?" autocomplete="off">
+                    <button type="submit" id="addTaskButton" aria-label="Adicionar tarefa">
+                        <span>Adicionar</span>
+                    </button>
+                </form>
+
+                <ul class="lista-tarefas" id="taskList"></ul>
+
+                <footer class="rodape">
+                    <span id="contadorDia">0 tarefas no dia</span>
+                    <span id="contadorSemana">0/0 tarefas na semana</span>
+                </footer>
+
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
